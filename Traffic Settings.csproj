@@ -1,0 +1,111 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+	<PropertyGroup>
+		<Configurations>Debug;Release</Configurations>
+		<TargetFramework>net48</TargetFramework>
+		<AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+		<ModToolPath>$([System.Environment]::GetEnvironmentVariable('CSII_TOOLPATH', 'EnvironmentVariableTarget.User'))</ModToolPath>
+		<ModToolPath Condition="'$(ModToolPath)' == ''">$([System.Environment]::GetEnvironmentVariable('CSII_TOOLPATH'))</ModToolPath>
+		<ModToolPath Condition="'$(ModToolPath)' == '' and Exists('D:\Games\Cities Skylines II\Cities2_Data\Content\Game\.ModdingToolchain\Mod.props')">D:\Games\Cities Skylines II\Cities2_Data\Content\Game\.ModdingToolchain</ModToolPath>
+	
+		<!--The file where mod information which is required for publishing mod on PDX mods are stored-->
+		<PublishConfigurationPath>Properties\PublishConfiguration.xml</PublishConfigurationPath>
+	</PropertyGroup>
+	
+	<!--Imports must be after PropertyGroup block-->
+	<Import Project="$(ModToolPath)\Mod.props" />
+	<Import Project="$(ModToolPath)\Mod.targets" />
+
+	<PropertyGroup>
+		<ManagedPath Condition="'$(ManagedPath)' == '' and Exists('D:\Games\Cities Skylines II\Cities2_Data\Managed\Game.dll')">D:\Games\Cities Skylines II\Cities2_Data\Managed</ManagedPath>
+		<UserDataPath Condition="'$(UserDataPath)' == '' and Exists('C:\Users\Abdal\AppData\LocalLow\Colossal Order\Cities Skylines II')">C:\Users\Abdal\AppData\LocalLow\Colossal Order\Cities Skylines II</UserDataPath>
+		<LocalModsPath Condition="'$(LocalModsPath)' == '' and Exists('C:\Users\Abdal\AppData\LocalLow\Colossal Order\Cities Skylines II\Mods')">C:\Users\Abdal\AppData\LocalLow\Colossal Order\Cities Skylines II\Mods</LocalModsPath>
+		<UnityModProjectPath Condition="'$(UnityModProjectPath)' == '' and Exists('C:\Users\Abdal\AppData\LocalLow\Colossal Order\Cities Skylines II\.cache\Modding\UnityModsProject')">C:\Users\Abdal\AppData\LocalLow\Colossal Order\Cities Skylines II\.cache\Modding\UnityModsProject</UnityModProjectPath>
+		<ModPostProcessorPath Condition="'$(ModPostProcessorPath)' == '' and Exists('D:\Games\Cities Skylines II\Cities2_Data\Content\Game\.ModdingToolchain\ModPostProcessor\ModPostProcessor.exe')">D:\Games\Cities Skylines II\Cities2_Data\Content\Game\.ModdingToolchain\ModPostProcessor\ModPostProcessor.exe</ModPostProcessorPath>
+		<EntitiesVersion Condition="'$(EntitiesVersion)' == ''">1.3.10</EntitiesVersion>
+		<EntityPackagePath Condition="'$(UnityModProjectPath)' != '' and '$(EntitiesVersion)' != ''">$(UnityModProjectPath)\Library\PackageCache\com.unity.entities@$(EntitiesVersion)\Unity.Entities\SourceGenerators</EntityPackagePath>
+		<MSCORLIBPath Condition="'$(MSCORLIBPath)' == '' and Exists('D:\Games\Cities Skylines II\Cities2_Data\Managed\mscorlib.dll')">D:\Games\Cities Skylines II\Cities2_Data\Managed\mscorlib.dll</MSCORLIBPath>
+		<MSCORLIBPath Condition="'$(MSCORLIBPath)' == '' and Exists('C:\Program Files (x86)\Reference Assemblies\Microsoft\Framework\.NETFramework\v4.8\mscorlib.dll')">C:\Program Files (x86)\Reference Assemblies\Microsoft\Framework\.NETFramework\v4.8\mscorlib.dll</MSCORLIBPath>
+	</PropertyGroup>
+
+	<ItemGroup>
+		<Reference Include="Game">
+			<Private>false</Private>
+		</Reference>
+		<Reference Include="Traffic">
+			<HintPath>lib\Traffic.dll</HintPath>
+			<Private>false</Private>
+		</Reference>
+		<Reference Include="Colossal.Core">
+			<Private>false</Private>
+		</Reference>
+		<Reference Include="Colossal.Logging">
+			<Private>false</Private>
+		</Reference>
+		<Reference Include="Colossal.IO.AssetDatabase">
+			<Private>false</Private>
+		</Reference>
+		<Reference Include="Colossal.UI">
+			<Private>false</Private>
+		</Reference>
+		<Reference Include="Colossal.UI.Binding">
+			<Private>false</Private>
+		</Reference>
+		<Reference Include="Colossal.Localization">
+			<Private>false</Private>
+		</Reference>
+		<Reference Include="Colossal.Mathematics">
+			<Private>false</Private>
+		</Reference>
+		<Reference Include="Colossal.Collections">
+			<Private>false</Private>
+		</Reference>
+		<Reference Include="Unity.InputSystem">
+			<Private>false</Private>
+		</Reference>
+		<Reference Include="UnityEngine.CoreModule">
+			<Private>false</Private>
+		</Reference>
+		<Reference Include="UnityEngine.IMGUIModule">
+			<Private>false</Private>
+		</Reference>
+		<Reference Include="UnityEngine.TextRenderingModule">
+			<Private>false</Private>
+		</Reference>
+		<Reference Include="Unity.Burst">
+			<Private>false</Private>
+		</Reference>
+		<Reference Include="Unity.Collections">
+			<Private>false</Private>
+		</Reference>
+		<Reference Include="Unity.Entities">
+			<Private>false</Private>
+		</Reference>
+		<Reference Include="Unity.Mathematics">
+			<Private>false</Private>
+		</Reference>
+	</ItemGroup>
+
+	<ItemGroup>
+		<Reference Update="System">
+			<Private>false</Private>
+		</Reference>
+		<Reference Update="System.Core">
+			<Private>false</Private>
+		</Reference>
+		<Reference Update="System.Data">
+			<Private>false</Private>
+		</Reference>
+	</ItemGroup>
+
+	<ItemGroup>
+		<None Include="$(ModPropsFile)" Link="Properties\Mod.props" />
+		<None Include="$(ModTargetsFile)" Link="Properties\Mod.targets" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<Compile Remove="StandaloneTraffic\**\*.cs" />
+		<Compile Remove="TrafficCompatStubs.cs" />
+	</ItemGroup>
+
+</Project>

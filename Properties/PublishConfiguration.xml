@@ -1,0 +1,67 @@
+﻿<Publish>
+	<!--Id must be set in order to update existed mod. it is not required for publishing mod for the first time-->
+	<ModId Value="140062" />
+	<!--Name of the mod to display to players-->
+	<DisplayName Value="Traffic Settings" />
+	<!--Short description of the mod-->
+	<ShortDescription Value="Bulk lane-connection actions for every intersection, powered by the Traffic mod" />
+	<!--Long description of the mod. Single line or multi line. Supports minimal markdown subset-->
+	<!--LongDescription Value="This is a long description" /-->
+	<LongDescription>
+		Traffic Settings is an extension for the Traffic mod.
+
+		It adds bulk actions in the mod settings so you can apply Traffic's lane-connector quick actions to every supported intersection in the current save:
+
+		- Remove All Connections
+		- Remove U-Turns
+		- Remove Unsafe Connections
+		- Reset to Vanilla
+
+		The mod now also helps prevent U-turns on intersections that cannot be edited with the Traffic mod itself, greatly reducing illegal vehicle U-turns across the road network.
+
+		Requires the Traffic mod.
+
+		Featured / Upcoming:
+
+		Apply or remove all pedestrian crossings city-wide
+		Set default pedestrian crossing behavior for newly created intersections
+		Choose between removing only visible crosswalks or also removing invisible (unsafe) crossings
+
+		Author : espur04 (Discord)
+	</LongDescription>
+	<!--Thumbnail-->
+	<Thumbnail Value="Properties/traffic_settings.png" />
+	<!--Screenshot, can be set multiple times-->
+	<Screenshot Value="Properties/screenshot.png" />
+	<!--Tag, can be set multiple times-->
+	<Tag Value="" />
+	<!--Link to the forum post where the mod can be discussed-->
+	<ForumLink Value="" />
+	<!--Version of the mod-->
+	<ModVersion Value="1.0.4" />
+	<!--Recommended version of the base game to use the mod-->
+	<GameVersion Value="1.5.*" />
+	<!--Dependency for the mod, can be set multiple times-->
+	<Dependency Id="80095"/>
+	<!--Required DLC, can be set multiple times. Supported values are "Landmark Buildings", "San Fransisco Set", "Beach Properties", "Urban Promenades", "Modern Architecture"-->
+	<RequiredDLC Value="" />
+	<!--Change log for new version. Single line or multi line. Supports minimal markdown subset-->
+	<ChangeLog Value="" />
+	<ChangeLog>
+		## v1.0.4
+		- Fixed a major crash issue when applying actions to all nodes in large cities; bulk operations are now optimized with a dynamic system that adjusts in real time to the game and hardware performance, ensuring maximum speed while preventing crashes.
+		
+		## v1.0.3
+		- Fixed handling for non-Traffic-selectable segment nodes so Remove U-Turns, Remove Unsafe, defaults, and Reset to Vanilla now apply safely without breaking straight-segment connections.
+		
+		## v1.0.2
+		- Fixed an issue where bulk/default lane-connection changes could affect non-selectable segment nodes instead of only true Traffic-selectable intersections.
+
+		## v1.0.1
+		- Added multiple language translations and localization improvements.
+	</ChangeLog>
+	<!--External link, can be set multiple times. supported types are "discord", "github", "youtube", "twitch", "x", "paypal", "patreon", "buymeacoffee", "kofi", "crowdin", "gitlab", "gofundme"-->
+	<ExternalLink Type="" Url="" />
+	<!--Supported values Public, Private, Unlisted-->
+	<AccessLevel Value="Public" />
+</Publish>
